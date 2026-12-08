@@ -85,3 +85,37 @@ inactive 상태의 것을 삭제.
 | `biomatz-server-A` | **17.57 TB EFS**에 연결된 것으로 확인된 서버 | 서버에서 실행하는 작업과 데이터 이관 범위를 확인한 후 정리 |
 | `biomatz-bastion` | Server-A·ERP·HeadNode에 대한 관리 접속 경로가 보안 그룹에 설정되어 있음. 실제 사용 여부는 미확인 | 대체 접속 경로 확인 후 중지 테스트 |
 | `HeadNode` | `biomatz-hpc-cluster` 소속이며 현재 **중지 상태**. `ParallelCluster`와 `ParallelClusterUI`는 Lambda에 연결되어 있음 | **우선 정리 후보.** 클러스터를 폐기해도 된다면 보관할 EBS 데이터를 확인한 뒤 클러스터 단위로 정리 |
+
+
+#홈페이지 구축 방안
+## precodition 'claude anthropic' 을 유료 구독해야 함. IT, 홈페이지의 지식을 보유한 인원이 없으므로 AI의 도움을 받도록 함. 별도의 공용 컴퓨터 장비에 세팅할 것을 권장함.
+
+1. 내부에 우선 홈페이지를 담당할 직원을 지정하고 이 인원은 GitHub에 회원가입을 함.
+2. GitHub 최고관리자(supervisor)는 이 인원에게 아래의 repository에 admin 권한을 부여하고 담당자(admin)를 '관리자의 초대'에 응함으로써 해당 repository를 책임지게 됨.
+
+https://github.com/BIOMATZ/biomatz-landing-frontend.git 
+
+3. 작업을 수행할 컴퓨터에  홈페이지 작업 공간(디렉토리)을 만듦. 예: c:/proj/homepage
+4. claude anthropic(이하 claude라고 함)을 설치하고 로그인 함.
+4. claude에게 github cli(command line interface)를 설치해 달라고 하고 요청하고 지시에 따른다. 이때 github에 로그인하라고 할텐데 'admin' 계정으로 로그인한다. (supervisor 계정은 사용하지 않음)
+5.git cli에 설치 완료 되면 형상관리 repository에 있는 소스코드를 작업디렉토리로 가져와 달라고 요청함.
+6. 다운로드가 완료되면 claude에게 이를 실행할 수 있는 환경을 설치해 달라고 요청함. 그럼 node 라는 프로그램과 개발된 홈페이지를 실행하기 위한 프로그램이 같이 설치되게 됨. 
+7.설치가 완료되면 claude에게 홈페이지를 실행해 줘 라고 함. 그럼 http://127.0.0.01:8898 또는 http://localhost:8898로 실행되었습니다 와 같은 메세지가 나옴. 이를 클릭하여 홈페이지를 확인해 볼 수 있음. '8898'은 port 번호라고 하는데 이 숫자를 바뀔 수 있음. 진행간에 'npm install'을 해 주세요라고 나올 수 있음. 지시에 따라 실행해 주면 됨.
+
+8.홈페이지를 보고 수정하고 싶은 부분이 있다면 claude에게 지시를 함. 
+예: footer에 회사 주소 '서울시~~~~' 를 넣어줘.
+예: A상품 이미지를 첨부 파일로 업로드하는 이미지료 교체해 줘.
+
+9.claude에게 지시한 내용을 브라우저 reload(ctl+f5)를 통해 반영되었는지 확인. 맘에 드는 산출물이 나올때까지 이와 같이 반복
+10. 만족스러운 결과가 나왔다면 claud에게 소스코드를 형상관리에 반영해 줘 라고 지시함.
+11. 소스코드 반영이 cloud 담당자에게 형상괸리에 반영된 것을 '배포' 해 달라고 요청함. 이 단계부터는 cloud 담당자가 처리해야 함.
+
+## 주의
+홈페이지 반영할 산출물은 형상관리를 통해서만 공유함.
+반영된 소스코드는 배포후 dev.biomatz.com 에서 확인 가능함.
+
+12. dev.biomatz.com의 결과물이 확인되면 다시 cloud 담당자에게 '배포'를 요청한다.
+13. 배포가 완료되었다면 biomatz.com 에서 확인할 수 있음.
+14. 수정이 필요하면 claude에세 지시를 하고(작업디렉토리) 형상관리에 배포함. cloud 담당자에게 배포(to dev.biomatz.com)를 요청함. 만족스러우면 cloud 담당자에게 배포(to biomatz.com 또는 운영환경)를 요청함
+
+추후에 cloud 담당자가 지정되면 배포 방법은 알려드림.
