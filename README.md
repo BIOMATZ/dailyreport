@@ -87,7 +87,7 @@ inactive 상태의 것을 삭제.
 | `HeadNode` | `biomatz-hpc-cluster` 소속이며 현재 **중지 상태**. `ParallelCluster`와 `ParallelClusterUI`는 Lambda에 연결되어 있음 | **우선 정리 후보.** 클러스터를 폐기해도 된다면 보관할 EBS 데이터를 확인한 뒤 클러스터 단위로 정리 |
 
 
-#홈페이지 구축 방안
+# 홈페이지 구축 방안
 ## precodition 'claude anthropic' 을 유료 구독해야 함. IT, 홈페이지의 지식을 보유한 인원이 없으므로 AI의 도움을 받도록 함. 별도의 공용 컴퓨터 장비에 세팅할 것을 권장함.
 
 1. 내부에 우선 홈페이지를 담당할 직원을 지정하고 이 인원은 GitHub에 회원가입을 함.
