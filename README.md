@@ -1,14 +1,19 @@
 1. AWS, GitHub 계정 설정 
 kimch@monorama.kr으로 root 권한 부여.
 
-2. mail에 SSL 적용
- - whois는 ssl 관리를 사용자에게 위임하고 있음.해서 관리 역할이 없다보니 ssl 설치 없이 사용 중이었던 것으로 보임.
- - 당 사는 naver works를 쓰고 있고 이 경우 ssl은 naver에서 관리해 줌.(11년동안 신경 써 본적 없음)
- - 구독 현황에 구글 Workspace도 쓰고 있는 것으로 보이는데 구글 또는 Works로 이관을 권장하는 바임.
- - Whois를 사용하시겠다면 whois에 연락을 취하도록 하겠음.
+2. mail ssl 적용
+- biomatz 도메인 접속 차단.
+- whosi 법용 접속 환경으로만 접속 가능하도록 함.
+- 작업 완료 2026.12.08 
+
+~~2. mail에 SSL 적용~~
+~~ - whois는 ssl 관리를 사용자에게 위임하고 있음.해서 관리 역할이 없다보니 ~~ssl 설치 없이 사용 중이었던 것으로 보임.~~
+~~ - 당 사는 naver works를 쓰고 있고 이 경우 ssl은 naver에서 관리해 줌.~~(11년동안 신경 써 본적 없음)~~
+~~ - 구독 현황에 구글 Workspace도 쓰고 있는 것으로 보이는데 구글 또는 ~~Works로 이관을 권장하는 바임.~~
+~~ - Whois를 사용하시겠다면 whois에 연락을 취하도록 하겠음.~~
 
 3. 계정삭제
-AWS에 있던 오범수(?) 계정 삭제함.
+AWS에 있던 오범수(?) 계정 삭제함.(2026.12.06)
 
 4. 모니터링
 - 서버(Ec2) 5대가 있는데 이 중 4대만 운영 중이나 사용율을 보면 사용하지 않는 것으로 보임.
@@ -63,6 +68,12 @@ AWS에 있던 오범수(?) 계정 삭제함.
 23개의 저장소를 사용 중인데 이중 15개는 inactive 상태인데 회사에 업무에 아무런 문제가 없다는건 삭제해도 된다라는 의미임.
 8개가 active상태인데 사용율은 낮음.
 inactive 상태의 것을 삭제.
+
+13. Lambda
+12개가 등록되어 있으나 사용 중인 것은 없음.
+최근 한달간 호출 건수 0개.
+삭제해도 무방함.
+
 
 # 26yr 12.06 현재까지 분석해 본 결과
 전체적으로 AWS에 배치되 자원의 사용율이 현저히 떨어짐.
@@ -119,3 +130,30 @@ https://github.com/BIOMATZ/biomatz-landing-frontend.git
 14. 수정이 필요하면 claude에세 지시를 하고(작업디렉토리) 형상관리에 배포함. cloud 담당자에게 배포(to dev.biomatz.com)를 요청함. 만족스러우면 cloud 담당자에게 배포(to biomatz.com 또는 운영환경)를 요청함
 
 추후에 cloud 담당자가 지정되면 배포 방법은 알려드림.
+
+
+### AWS vs Oracle 벤치마킹
+## 목적
+aws 에서 운영 중인 일명 server-A에서의 작업이 오라클 클라우드 환경에서도 동일한 결과를 수행하는지를 확인하고 최적의 사용율을 보장할 수 있는 스펙을 찾고 비용을 최소, 최적화하고자 함.
+
+## 환경
+### AWS  -> Oracle
+CPU : 32 -> 16
+RAM : 64 -> 32GB
+* 테스트 시간 : '2026.12.08 18:44~20:19
+
+
+## 결론
+테스트를 위해 제공받은 python 코드가 panda api를 사용하고 있어 RAM 보다는 CPU power가 중요함. (보유 중인 코드 분석 필요)
+AWS에서 적용 중인 사양은 CPU64, RAM 65 GB를 사용 중인데 이를 사용율이 높지 않아 24cpu, RAM 32GB가 적정한 것으로 판단.
+AWS에서 오라클로 이관 검토 필요 
+
+## Case_1
+Biomatz에서 제공해 준 dummy data 를 갖고 수행.
+### 결론
+![dummy](image.png)
+
+## Case_2
+Biomatz에서 제공해 준 Real World Data 로 수행
+16CPU, RAM 32GB으로 수행. 16CPU
+[realworld](blob:vscode-file%3A//vscode-app/f8eed5dd-edfc-4050-8aab-db18194b3f1f)
