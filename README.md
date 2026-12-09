@@ -136,11 +136,17 @@ https://github.com/BIOMATZ/biomatz-landing-frontend.git
 ## 목적
 aws 에서 운영 중인 일명 server-A에서의 작업이 오라클 클라우드 환경에서도 동일한 결과를 수행하는지를 확인하고 최적의 사용율을 보장할 수 있는 스펙을 찾고 비용을 최소, 최적화하고자 함.
 
-## 환경
+## case1, 2 환경
 ### AWS  -> Oracle
 CPU : 32 -> 16
 RAM : 64 -> 32GB
 * 테스트 시간 : '2026.12.08 18:44~20:19
+
+## case 3 환경
+### AWS  -> Oracle
+CPU : 32 -> 24
+RAM : 64 -> 32GB
+* 테스트 시간 : '2026.12.09 10:18~20:19
 
 
 ## 결론
@@ -156,4 +162,4 @@ Biomatz에서 제공해 준 dummy data 를 갖고 수행.
 ## Case_2
 Biomatz에서 제공해 준 Real World Data 로 수행
 16CPU, RAM 32GB으로 수행. 16CPU
-[realworld](blob:vscode-file%3A//vscode-app/f8eed5dd-edfc-4050-8aab-db18194b3f1f)
+![RealWorldData](benchmart_output_images/case_2_realworld.png)
