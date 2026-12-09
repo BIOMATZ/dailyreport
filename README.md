@@ -132,7 +132,7 @@ https://github.com/BIOMATZ/biomatz-landing-frontend.git
 
 추후에 cloud 담당자가 지정되면 배포 방법은 알려드림.
 
-
+***
 # AWS vs Oracle 벤치마킹
 ## 목적
 aws 에서 운영 중인 일명 'server-A'에서의 작업이 오라클 클라우드 환경에서도 동일한 결과로 수행하는지를 확인하고 최적의 사용율을 보장할 수 있는 스펙을 찾고 비용을 최소, 최적화하고자 함.
@@ -183,6 +183,8 @@ Biomatz에서 제공해 준 dummy data 를 갖고 수행.
 | 1차 · 테스트 데이터 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/test-output/2.unicycler_output/test/quast/summary.html) |
 | 2차 · 원본 데이터 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/original-output/2.unicycler_output/original/quast/summary.html) |
 | 3차 · 원본 데이터 재실행 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/original-output-2026-12-09-101850/2.unicycler_output/original/quast/summary.html) |
+
+***
 
 ### 자원통합
 ## 개요
