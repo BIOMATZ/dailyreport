@@ -1,3 +1,4 @@
+### 작업일지
 1. AWS, GitHub 계정 설정 
 kimch@monorama.kr으로 root 권한 부여.
 
@@ -132,27 +133,29 @@ https://github.com/BIOMATZ/biomatz-landing-frontend.git
 추후에 cloud 담당자가 지정되면 배포 방법은 알려드림.
 
 
-### AWS vs Oracle 벤치마킹
+# AWS vs Oracle 벤치마킹
 ## 목적
-aws 에서 운영 중인 일명 server-A에서의 작업이 오라클 클라우드 환경에서도 동일한 결과를 수행하는지를 확인하고 최적의 사용율을 보장할 수 있는 스펙을 찾고 비용을 최소, 최적화하고자 함.
+aws 에서 운영 중인 일명 'server-A'에서의 작업이 오라클 클라우드 환경에서도 동일한 결과로 수행하는지를 확인하고 최적의 사용율을 보장할 수 있는 스펙을 찾고 비용을 최소, 최적화하고자 함.
 
-## case1, 2 환경
-### AWS  -> Oracle
-CPU : 32 -> 16
-RAM : 64 -> 32GB
+## 실행 환경
+### case1,2 AWS  -> Oracle
+- CPU : 32 -> 16
+- RAM : 64 -> 32GB
 * 테스트 시간 : '2026.12.08 18:44~20:19
 
-## case 3 환경
-### AWS  -> Oracle
-CPU : 32 -> 24
-RAM : 64 -> 32GB
-* 테스트 시간 : '2026.12.09 10:18~20:19
+### case3, AWS  -> Oracle
+- CPU : 32 -> 24 ( 8개 증설)
+- RAM : 64 -> 32GB
+* 테스트 시간 : '2026.12.09 10:18~11:15
 
 
 ## 결론
-테스트를 위해 제공받은 python 코드가 panda api를 사용하고 있어 RAM 보다는 CPU power가 중요함. (보유 중인 코드 분석 필요)
-AWS에서 적용 중인 사양은 CPU64, RAM 65 GB를 사용 중인데 이를 사용율이 높지 않아 24cpu, RAM 32GB가 적정한 것으로 판단.
-AWS에서 오라클로 이관 검토 필요 
+- 테스트를 위해 제공받은 python 코드(real world)가 panda api를 사용하고 있어 RAM 보다는 CPU power가 중요함. (보유 중인 다른 소크 코드 분석 필요)
+- AWS에서 적용 중인 사양은 32 CPU, RAM 64 GB를 사용 중인데 이에 대한 사용율이 높지 않아 24cpu, RAM 32GB가 적정한 것으로 판단.
+- 소스코드를 refactoring하여 RAM사용율을 높여 분석효율(시간단축, 자원 활용 시간 최소화)을 향상시켜보는 시도도 의미 있음.
+- AWS에서 오라클로 이관 검토 필요 
+- data를 EFS 저장소에 업로드하는데 EFS( 다른 Cloud에서는 NFS라고 함)는 여러 사용자, 여러 서버에서, 동시에 데이타를 공유할 때 사용하는 저장형태이므로 지금 고비용의 EFS를 써야하는지 검토 바람.
+- 동시에, 여러 서버나 사용자가 분석을 수행하는 것이 아니라면 서버 자체에 디스크(저장소)를 부착시키는 것이 속도, 가격면에서 유리함.
 
 ## Case_1
 Biomatz에서 제공해 준 dummy data 를 갖고 수행.
@@ -160,6 +163,44 @@ Biomatz에서 제공해 준 dummy data 를 갖고 수행.
 ![dummy](image.png)
 
 ## Case_2
-Biomatz에서 제공해 준 Real World Data 로 수행
-16CPU, RAM 32GB으로 수행. 16CPU
-![RealWorldData](benchmart_output_images/case_2_realworld.png)
+- Biomatz에서 제공해 준 Real World Data 로 수행
+- 16CPU, RAM 32GB으로 수행. 
+- 소요시간 : 92분 32초
+![RealWorldData](./benchmart_output_images/case_2_realworld.png)
+
+## Case_3
+- Biomatz에서 제공해 준 Real World Data 로 수행
+- 24CPU, RAM 32GB으로 수행. 
+- case2 대비 case3 소요시간 92분 -> 65분으로 단축.
+- RAM 6GB 사용으로 저조. RAM을 활용할 수 있는 구조로 코드 변경 검토 권장.
+![RealWorldData](./benchmart_output_images/case3_realworld.png)
+
+## 분석 결과 확인
+* 결과표를 열려면 JupyterLab 로그인이 필요합니다.
+
+| 실행 | 결과표 |
+|---|---|
+| 1차 · 테스트 데이터 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/test-output/2.unicycler_output/test/quast/summary.html) |
+| 2차 · 원본 데이터 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/original-output/2.unicycler_output/original/quast/summary.html) |
+| 3차 · 원본 데이터 재실행 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/original-output-2026-12-09-101850/2.unicycler_output/original/quast/summary.html) |
+
+### 자원통합
+## 개요
+- 현재 시스템 아키텍쳐는 교과서적으로 구성되어 있어 '구조(아키텍쳐)'자체로는 완벽함.
+- 단, 현재 사용율과 그 비용을 감암했을 때 overspec이라고 보여짐. 
+- aws내에 있는 ec2서버의  사용율이 평균 2%가 안 되므로 한 대의 서버와 'server-A'와 '통합 서버' 1대하여 총 2대를 운영하고 관련 리소스를 재편하할 것을 권장
+- 사내에서 개발하여 운영 중이 office, erp 등등의 애플리케이션을 통합서버로 이관
+## Route 53
+- 도메인을 등록하고 dns를 aws에서 이용하면 비용이 발생함.
+- 가비아로 이관하여 등록비를 최소로 하고 dns사용료를 0원으로 할 수 있음.
+- SSL(보안통신)은 Let's Encrypt 무료 버전으로 자동으로 배포되도록 조치
+
+# office.biomatz.com
+## 구성
+| 구간 | 확인한 자원 |
+|---|---|
+| 웹 화면 | `office.biomatz.com` → **CloudFront → S3**. ERP 프런트엔드 배포 설정의 S3 경로는 `s3://biomatz-frontend/erp-prod/`입니다. |
+| API | 웹 화면이 **`api.office.biomatz.com`**을 호출합니다. 이 주소는 **`Biomatz-ERP-PROD-API`**의 Beanstalk 주소와 같은 로드밸런서 IP로 해석됩니다. |
+| EC2 | 지난 AWS 조회에서 ERP의 정상 대상은 **`i-0920b7e7a92fd5bb2` (`t4g.medium`)** 1대였습니다. |
+| Lambda | 확인한 API 경로는 ERP 로드밸런서로 연결됩니다. CloudFront의 Lambda@Edge 연결 여부는 AWS 재인증 후 확인할 수 있습니다. |
+| RDS | ERP 운영 배포가 `AWS_RDS_HOST`를 DB 호스트로 사용합니다. **실제 연결된 RDS 인스턴스 또는 클러스터 ID**는 아직 확인하지 못했습니다. |
