@@ -38,7 +38,16 @@ kimch@monorama.kr으로 root 권한 부여.
 - '6.모니터' 와 마찬가지로 자원, 서비스를 감시하고 해결책을 제시하는 AI 서비스인데 언급한 바와 같이 이를 적용할만큼의 사용율이 나오지 않아 삭제하였음.
 
 8.FarmIT
-- 이 서비스 사용 중인지, 곧곧에 이 자원들이 있는데 안 쓰는거면 삭제가 좋을 듯
+- 관련 자원들
+| AWS 자원 | 현재 연결 | 이관 시 처리 |
+|---|---|---|
+| Route 53 | `biomatz.com` 호스팅 영역 `Z0756526CG9WVV22IS8O`의 `farmit.biomatz.com` A Alias | 새 호스팅 검증 후 이 레코드의 대상 변경 |
+| CloudFront | 배포 `E1VQAAI1HUQY07` · `d30mo022e2c55v.cloudfront.net` | 기본 문서 `index.html`, HTTP→HTTPS 리디렉션, 403·404 발생 시 `/index.html`을 200으로 반환하는 설정 확인 |
+| S3 | 서울 리전 `s3://biomatz-frontend/farmit-prod/` · HTML 4개, 이미지 12개, README 1개 | `farmit-prod/` 안의 파일을 경로 구조 그대로 복사. 같은 버킷을 홈페이지·ERP·BASyMCo도 사용 중 |
+| S3 원본 접근 제어 | CloudFront OAC `E1GKUUDL7SI8B5`와 버킷 정책 | 새 CloudFront가 비공개 S3를 원본으로 사용한다면 새 배포에 맞춰 접근 권한 설정 |
+| ACM 인증서 | 미국 동부 `us-east-1`의 `*.biomatz.com` 공유 인증서 · 2027-06-20 만료 | 새 호스팅에서 `farmit.biomatz.com`용 HTTPS 인증서 설정 |
+| AWS WAF | `CreatedByCloudFront-9da21dfc` · AWS 관리형 규칙 3개 | 동일한 보호가 필요하면 새 호스팅의 보안 설정에 반영 |
+| EC2·Lambda·API Gateway·RDS | CloudFront 원본 설정과 HTML 4개에서 직접 연결 미확인 | 정적 사이트 이관 범위에서 확인된 별도 백엔드 없음 |
 
 9. 홈페이지
 - 사전준비: 사내에 홈페이지 담당자를 지정, 담당자에게 홈페이지 형상관리 repository에 권한 부여, 담당자의 바이브코딩지원되는 AI 구독
