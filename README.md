@@ -1,11 +1,11 @@
 # 작업일지
-1. AWS, GitHub 계정 설정 
+1. **AWS, GitHub 계정 설정** 
 kimch@monorama.kr으로 root 권한 부여.
 
-2. mail ssl 적용
+2. **mail ssl 적용**
 - biomatz 도메인 접속 차단.
 - whosi 법용 접속 환경으로만 접속 가능하도록 함.
- 작업 완료 2026.12.08 
+- **작업 완료 2026.12.08** 
 
 ~~2. mail에 SSL 적용~~
 ~~ - whois는 ssl 관리를 사용자에게 위임하고 있음.해서 관리 역할이 없다보니 ~~ssl 설치 없이 사용 중이었던 것으로 보임.~~
@@ -13,45 +13,45 @@ kimch@monorama.kr으로 root 권한 부여.
 ~~ - 구독 현황에 구글 Workspace도 쓰고 있는 것으로 보이는데 구글 또는 ~~Works로 이관을 권장하는 바임.~~
 ~~ - Whois를 사용하시겠다면 whois에 연락을 취하도록 하겠음.~~
 
-3. 계정삭제
+3. **계정삭제**
 - AWS에 있던 오범수(?) 계정 삭제(2026.12.06)
 - 형상관리에 있는 퇴사자 계정 삭제(2026.12.06)
 - **퇴사자의 것으로 보이는 외부 IP(221.148.114.22, 59.9.187.177)의 ssh 접속 차단 (2026.12.09)**
 
-4. CloudWatch (모니터링)
+4. **CloudWatch (모니터링)**
 - 서버(Ec2) 5대가 있는데 이 중 4대만 운영 중이나 사용율을 보면 사용하지 않는 것으로 보임.
 - 일명 Server-A라고 불리는 Ec2 장비만 운영 중이라 할 수 있지만 다른 3대에 비해 사용율이 나올 뿐 이 역시 사용중이라 보기 어려움.
 - **AWS의 자원에 사용율을 감시하는 CloudWatch 서비스를 사용 중인데 Ec2 자원에 대한 사용율이 매우 낮아 '감시'의 의미가 없어 해당 서비스는 삭제 하였음.**
 
-5. 운영서비스 확인
+5. **운영서비스 확인**
 - AWS내에 구축 중인 서비스 목록(Erp, bastion, BASyMCo)을 확인하고 이 중 사용중인거과 사용하지 않은 것을 구분
 - 해당 서비스들인 어떤 Ec2에서 작동 중인지 확인.
 - 위에 언급함 바와 같이 사용율이 낮으므로 하나로 통합하던 삭제를 하는 것이 좋음.
 
-6. AWS Quick Search
+6. **AWS Quick Search**
 ~~- 데이타 분석툴인데 사용하고 있지 않고 구독료만 나가고 있음.~~
 ~~- 데이타를 S3에 백업은 받아놨음.~~
-- 구독 해지(2026.12.10)
+- **구독 해지(2026.12.10)**
 
-7. Amazon Dev Ops Guru
+7. **Amazon Dev Ops Guru**
 ~~- AWS에서도 서비스를 종료한 것이데 구독 중.~~
 ~~- '6.모니터' 와 마찬가지로 자원, 서비스를 감시하고 해결책을 제시하는 AI 서비스인데 언급한 바와 같이 이를 적용할만큼의 사용율이 나오지 않음~~
-- 삭제하였음.
+- **삭제하였음.**
 
-8.FarmIT
+8.**FarmIT**
 - FarmIT 홈페이지 만 운영(http://farmit.biomatz.com)
 - 실질적인 접속이나 내부 연계 시스템이 없는데 사용할 것인지 ?
 - 관련 자원들 (프로그램은 없고 정적 파일만 존재)
 
-| AWS 자원 | 현재 연결 | 이관 시 처리 |
-|---|---|---|
-| Route 53 | `biomatz.com` 호스팅 영역 `Z0756526CG9WVV22IS8O`의 `farmit.biomatz.com` A Alias | 새 호스팅 검증 후 이 레코드의 대상 변경 |
-| CloudFront | 배포 `E1VQAAI1HUQY07` · `d30mo022e2c55v.cloudfront.net` | 기본 문서 `index.html`, HTTP→HTTPS 리디렉션, 403·404 발생 시 `/index.html`을 200으로 반환하는 설정 확인 |
-| S3 | 서울 리전 `s3://biomatz-frontend/farmit-prod/` · HTML 4개, 이미지 12개, README 1개 | `farmit-prod/` 안의 파일을 경로 구조 그대로 복사. 같은 버킷을 홈페이지·ERP·BASyMCo도 사용 중 |
-| S3 원본 접근 제어 | CloudFront OAC `E1GKUUDL7SI8B5`와 버킷 정책 | 새 CloudFront가 비공개 S3를 원본으로 사용한다면 새 배포에 맞춰 접근 권한 설정 |
-| ACM 인증서 | 미국 동부 `us-east-1`의 `*.biomatz.com` 공유 인증서 · 2027-06-20 만료 | 새 호스팅에서 `farmit.biomatz.com`용 HTTPS 인증서 설정 |
-| AWS WAF | `CreatedByCloudFront-9da21dfc` · AWS 관리형 규칙 3개 | 동일한 보호가 필요하면 새 호스팅의 보안 설정에 반영 |
-| EC2·Lambda·API Gateway·RDS | CloudFront 원본 설정과 HTML 4개에서 직접 연결 미확인 | 정적 사이트 이관 범위에서 확인된 별도 백엔드 없음 |
+  | AWS 자원 | 현재 연결 | 이관 시 처리 |
+  |---|---|---|
+  | Route 53 | `biomatz.com` 호스팅 영역 `Z0756526CG9WVV22IS8O`의 `farmit.biomatz.com` A Alias | 새 호스팅 검증 후 이 레코드의 대상 변경 |
+  | CloudFront | 배포 `E1VQAAI1HUQY07` · `d30mo022e2c55v.cloudfront.net` | 기본 문서 `index.html`, HTTP→HTTPS 리디렉션, 403·404 발생 시 `/index.html`을 200으로 반환하는 설정 확인 |
+  | S3 | 서울 리전 `s3://biomatz-frontend/farmit-prod/` · HTML 4개, 이미지 12개, README 1개 | `farmit-prod/` 안의 파일을 경로 구조 그대로 복사. 같은 버킷을 홈페이지·ERP·BASyMCo도 사용 중 |
+  | S3 원본 접근 제어 | CloudFront OAC `E1GKUUDL7SI8B5`와 버킷 정책 | 새 CloudFront가 비공개 S3를 원본으로 사용한다면 새 배포에 맞춰 접근 권한 설정 |
+  | ACM 인증서 | 미국 동부 `us-east-1`의 `*.biomatz.com` 공유 인증서 · 2027-06-20 만료 | 새 호스팅에서 `farmit.biomatz.com`용 HTTPS 인증서 설정 |
+  | AWS WAF | `CreatedByCloudFront-9da21dfc` · AWS 관리형 규칙 3개 | 동일한 보호가 필요하면 새 호스팅의 보안 설정에 반영 |
+  | EC2·Lambda·API Gateway·RDS | CloudFront 원본 설정과 HTML 4개에서 직접 연결 미확인 | 정적 사이트 이관 범위에서 확인된 별도 백엔드 없음 |
 
 9. 홈페이지(http://biomatz.com)
 - 사전준비: 사내에 홈페이지 담당자를 지정, 담당자에게 홈페이지 형상관리 repository에 권한 부여, 담당자의 바이브코딩지원되는 AI 구독
@@ -121,11 +121,39 @@ kimch@monorama.kr으로 root 권한 부여.
 - 본 서버는 외부 사용자에게 ssh로 cloud의 접속을 허용해 주는 중계 서비스임.
 - 보안상의 취약점이 될 수 있어 삭제하였음. ** 외부에의 접속 기능을 2026.12.09 부터 차단하였음 **
 - 데이타는 s3로 백업 받아놨음.
+- biomatz_2의 ec2 3대 중지 시킴.
 
 15.Amazon OpenSource Search
 - Elastic Logger Kibana의 Amazon 버전인데 데이타는 없으나 구독자체로만 비용이 지불됨.
 - **사용이 없어 삭제 하였음.(2026.12.11)**
 
+16. biomatz_2 ebs 정리
+- biomatz_2 ebs 현황
+  | EC2 | 삭제한 EBS | S3 압축본 |
+  |---|---:|---:|
+  | `opensearch-viewer` | 40 GiB | 9.43 GiB |
+  | `biomatz-poc-chatbot-ec2` | 50 GiB | 4.33 GiB |
+  | `biomatz-vpn-server` | 30 GiB | 9.47 GiB |
+  | **합계** | **120 GiB** | **23.23 GiB** |
+
+17. EFS@Biomatz
+- IA에 있는 대부분이 백업용이고 접속 흔적이 없어 Archive로 이동시켰음.
+- **전환비용이 있기 때문에 최소 2달은 유지해야 감가삼각이 됨.**
+- 비용 현황
+
+  | 운영 방식 | 월 저장료 추정 | Archive 전환 비용 |
+  |---|---:|---:|
+  | 현재 Bursting + IA | **$449** | — |
+  | Elastic 처리량 + IA 유지 | **$331** | — |
+  | Elastic 처리량 + 현재 IA의 90%를 Archive로 전환 | **$184** | 약 **$486** |
+
+- biomatz 프로젝트 내 EFS 현황
+
+  | 이름 | 파일 시스템 ID | 암호화 상태 | 총 크기 | Standard 크기 | IA 크기 | Archive 크기 | 프로비저닝된 처리량 (MiB/s) |
+  |---|---|---|---:|---:|---:|---:|---:|
+  | `Efs0` | `fs-05d12496887ca187f` | 암호화됨 | 15.98 TiB | 12.22 GiB | 893.99 GiB | 15.10 TiB | — |
+
+***
 
 # 분석해 본 결과 및 TO-BE 제안 
 전체적으로 AWS에 배치되 자원의 사용율이 현저히 떨어짐.
@@ -141,13 +169,13 @@ kimch@monorama.kr으로 root 권한 부여.
 - server-a급의 desktop과 내장 또는 외장형 스토리지를 확장 적용하여 사내에서 운영
 -> cloud 구독료를 아끼고 그 만큼에 해당하는 자원을 구매하여 사내에서 직접 운영. 
 -> 예상비용 500만원
-| EC2 | 확인한 연결 | 삭제 판단 |
-|---|---|---|
-| `Biomatz-ERP-PROD-API` | 운영 로드밸런서의 유일한 정상 대상. 최근 30일 요청 **14,646건** | 서비스 이관 또는 종료 결정 후 정리 |
-| `BASyMCo-PROD-API` | 운영 로드밸런서의 유일한 정상 대상. 최근 30일 요청 **69,640건** | 서비스 이관 또는 종료 결정 후 정리 |
-| `biomatz-server-A` | **17.57 TB EFS**에 연결된 것으로 확인된 서버 | 서버에서 실행하는 작업과 데이터 이관 범위를 확인한 후 정리 |
-| `biomatz-bastion` | Server-A·ERP·HeadNode에 대한 관리 접속 경로가 보안 그룹에 설정되어 있음. 실제 사용 여부는 미확인 | 대체 접속 경로 확인 후 중지 테스트 |
-| `HeadNode` | `biomatz-hpc-cluster` 소속이며 현재 **중지 상태**. `ParallelCluster`와 `ParallelClusterUI`는 Lambda에 연결되어 있음 | **우선 정리 후보.** 클러스터를 폐기해도 된다면 보관할 EBS 데이터를 확인한 뒤 클러스터 단위로 정리 |
+  | EC2 | 확인한 연결 | 삭제 판단 |
+  |---|---|---|
+  | `Biomatz-ERP-PROD-API` | 운영 로드밸런서의 유일한 정상 대상. 최근 30일 요청 **14,646건** | 서비스 이관 또는 종료 결정 후 정리 |
+  | `BASyMCo-PROD-API` | 운영 로드밸런서의 유일한 정상 대상. 최근 30일 요청 **69,640건** | 서비스 이관 또는 종료 결정 후 정리 |
+  | `biomatz-server-A` | **17.57 TB EFS**에 연결된 것으로 확인된 서버 | 서버에서 실행하는 작업과 데이터 이관 범위를 확인한 후 정리 |
+  | `biomatz-bastion` | Server-A·ERP·HeadNode에 대한 관리 접속 경로가 보안 그룹에 설정되어 있음. 실제 사용 여부는 미확인 | 대체 접속 경로 확인 후 중지 테스트 |
+  | `HeadNode` | `biomatz-hpc-cluster` 소속이며 현재 **중지 상태**. `ParallelCluster`와 `ParallelClusterUI`는 Lambda에 연결되어 있음 | **우선 정리 후보.** 클러스터를 폐기해도 된다면 보관할 EBS 데이터를 확인한 뒤 클러스터 단위로 정리 |
 
 
 # 홈페이지 구축 방안
