@@ -348,22 +348,89 @@ Biomatz에서 제공해 준 dummy data 를 갖고 수행.
 - 사내에서 개발하여 운영 중이 office, farmit, 분석툴(server-a), basymco 이상 4개의 독립적인 애플리케이션 과 각 각의 다양한 자원을 간소화하고 가상머신 중심으로 통합함.
 - 해당 시스템의 접속은 http/https로 만 접속 가능하도록 함. 기존의 ssh 접속은 일체 불허함.
 - 퇴사자한테 배포된 보안키 (pem,ppk) 파일을 파기하고 새로 생성
+- 개발환경과 운영 환경을 분리
 - 요청 시 ip filtering 적용 가능
 
 ## 이관순서
 1. biomatz 홈페이지
+
+   개발 환경 `dev.biomatz.com`에서 변경사항을 검수한 뒤, 검수한 결과를 운영 환경 `biomatz.com`에 배포합니다. AWS 자원은 2026-12-12에 조회했습니다.
+
+   | AWS 자원 및 배포 항목 | 운영 `biomatz.com` | 개발 `dev.biomatz.com` |
+   |---|---|---|
+   | Route 53 | `biomatz.com`과 `www.biomatz.com`의 A Alias가 `d20nwe6swxhi5p.cloudfront.net`을 가리킴 | `dev.biomatz.com`의 A Alias가 `d2ytvxg6154s40.cloudfront.net`을 가리킴 |
+   | CloudFront | 배포 `E1FYJFD1BHRK82` 활성, 홈페이지 HTTPS 200 응답 확인 | 배포 `E16YW45JOSL7WM` 활성, 홈페이지 HTTPS 200 응답 확인 |
+   | S3 정적 파일 원본 | `s3://biomatz-frontend/landing-prod/` | `s3://biomatz-frontend/landing-dev/` |
+   | S3 원본 접근 제어 | 서울 리전(`ap-northeast-2`) 버킷과 CloudFront OAC `E1GKUUDL7SI8B5` 공유 | 같은 버킷과 OAC를 사용하며, 개발 전용 경로에서 파일 제공 |
+   | HTTPS 인증서 | 미국 동부(`us-east-1`) ACM 인증서 `biomatz.com`, 만료일 2027-06-20 | 운영과 같은 인증서 사용, `*.biomatz.com`에 포함 |
+   | CloudFront 동작 | HTTP → HTTPS 리디렉션, 기본 문서 `index.html`, 403·404는 `/index.html`로 200 응답 | 운영과 동일 |
+   | AWS WAF 및 엣지 함수 | CloudFront에 연결된 Web ACL, CloudFront Functions, Lambda@Edge 없음 | 운영과 동일 |
+   | 프런트엔드 API 설정 | `api.biomatz.com` → Elastic Beanstalk 환경 `Biomatz-ERP-PROD-API`의 서울 리전 Application Load Balancer | `api.dev.biomatz.com`의 Route 53 A Alias는 설정돼 있으나, 대상 로드밸런서와 도메인 해석을 확인하지 못함 |
+   | GitHub Actions 배포 | 검수한 변경사항을 `main`에 반영하면 운영 경로에 빌드 결과를 업로드하고 CloudFront 캐시 무효화 실행 | `dev`에 푸시하면 개발 경로에 빌드 결과를 업로드하고 CloudFront 캐시 무효화 실행 |
+
 2. farmit 홈페이지
+
+   | AWS 자원 | `farmit.biomatz.com` 연결 현황 (2026-12-12 조회) |
+   |---|---|
+   | Route 53 | `biomatz.com` 호스팅 영역의 A Alias가 `d30mo022e2c55v.cloudfront.net`을 가리킴 |
+   | CloudFront | 배포 `E1VQAAI1HUQY07` 활성. HTTP → HTTPS 리디렉션, 기본 문서 `index.html`, 403·404는 `/index.html`로 200 응답 |
+   | S3 정적 파일 원본 | 서울 리전(`ap-northeast-2`)의 `s3://biomatz-frontend/farmit-prod/`. HTML 4개, 이미지 12개, README 1개 |
+   | S3 원본 접근 제어 | CloudFront OAC `E1GKUUDL7SI8B5`로 S3 원본에 접근 |
+   | ACM 인증서 | 미국 동부(`us-east-1`)의 공유 인증서 `biomatz.com` 사용. `*.biomatz.com`에 포함되며 만료일은 2027-06-20 |
+   | AWS WAF | CloudFront Web ACL `CreatedByCloudFront-9da21dfc` 연결. AWS 관리형 규칙 그룹 3개 적용 |
+   | 백엔드 및 앱 연결 | CloudFront 원본은 S3 1개이며 CloudFront Functions와 Lambda@Edge 연결 없음. 홈페이지의 앱 시작 링크는 [`dev.farmit.app`](https://dev.farmit.app/)으로 연결됨. |
+
 3. server-A
 4. office
-5. basyimco
 
-## 시스템별 자원 배치 현황
-### 3.office.biomatz.com
-- 관련 자원 현황(구성요소)
-  | 구간 | 확인한 자원 |
-  |---|---|
-  | 웹 화면 | `office.biomatz.com` → **CloudFront → S3**. ERP 프런트엔드 배포 설정의 S3 경로는 `s3://biomatz-frontend/erp-prod/`입니다. |
-  | API | 웹 화면이 **`api.office.biomatz.com`**을 호출합니다. 이 주소는 **`Biomatz-ERP-PROD-API`**의 Beanstalk 주소와 같은 로드밸런서 IP로 해석됩니다. |
-  | EC2 | 지난 AWS 조회에서 ERP의 정상 대상은 **`i-0920b7e7a92fd5bb2` (`t4g.medium`)** 1대였습니다. |
-  | Lambda | 확인한 API 경로는 ERP 로드밸런서로 연결됩니다. CloudFront의 Lambda@Edge 연결 여부는 AWS 재인증 후 확인할 수 있습니다. |
-  | RDS | ERP 운영 배포가 `AWS_RDS_HOST`를 DB 호스트로 사용합니다. **실제 연결된 RDS 인스턴스 또는 클러스터 ID**는 아직 확인하지 못했습니다. |
+   | AWS 자원 | `office.biomatz.com` 연결 현황 (2026-12-12 조회) |
+   |---|---|
+   | Route 53 | `office.biomatz.com`의 A Alias는 `d1e2p84evoocwh.cloudfront.net`을 가리킴. `api.office.biomatz.com`의 A Alias는 서울 리전의 ERP 로드밸런서를 가리킴 |
+   | CloudFront | 배포 `E35GU1ACRHWB4V` 활성. HTTP → HTTPS 리디렉션과 기본 문서 `index.html` 설정. 홈페이지 HTTPS 200 응답 확인 |
+   | S3 정적 파일 원본 | 서울 리전(`ap-northeast-2`)의 `s3://biomatz-frontend/erp-prod/`. 기본 문서 `index.html` 확인 |
+   | S3 원본 접근 제어 | CloudFront OAC `E1GKUUDL7SI8B5`로 S3 원본에 접근 |
+   | ACM 인증서 | 웹 배포는 미국 동부(`us-east-1`)의 공유 인증서 `biomatz.com` 사용. `office.biomatz.com`은 `*.biomatz.com`에 포함되며 만료일은 2027-06-20 |
+   | AWS WAF 및 엣지 함수 | 웹 CloudFront 배포에 연결된 Web ACL, CloudFront Functions, Lambda@Edge 없음 |
+   | Application Load Balancer | `api.office.biomatz.com` → 서울 리전 `awseb--AWSEB-dsF3XZK9uRkQ` → 대상 그룹 `awseb-AWSEB-XS1ONLM8QJOD` |
+   | Elastic Beanstalk 및 EC2 | 운영 API 환경 `Biomatz-ERP-PROD-API`는 `Ready` / `Green`. 대상 그룹의 EC2 `i-0920b7e7a92fd5bb2` (`t4g.medium`) 1대가 실행 중이며 로드밸런서 상태 확인 결과 정상 |
+   | RDS | 기존 작업일지에 `AWS_RDS_HOST` 사용이 기록돼 있으나, 이번 AWS 조회에서 실제 연결된 DB 인스턴스 또는 클러스터 ID는 확인되지 않음 |
+
+5. BASyMCo
+
+   | AWS 자원 | `basymco.biomatz.com` 연결 현황 (2026-12-12 조회) |
+   |---|---|
+   | Route 53 | `basymco.biomatz.com`의 A Alias는 `d1obe06ggz4jv3.cloudfront.net`을 가리킴. `api.basymco.biomatz.com`의 A Alias는 서울 리전의 BASyMCo 로드밸런서를 가리킴 |
+   | CloudFront | 배포 `E1LUXHWD450ZKI` 활성. HTTP → HTTPS 리디렉션, 기본 문서 `index.html`, 403·404는 `/index.html`로 200 응답. 홈페이지 HTTPS 200 응답 확인 |
+   | S3 정적 파일 원본 | 서울 리전(`ap-northeast-2`)의 `s3://biomatz-frontend/prod/`. 기본 문서 `index.html` 확인 |
+   | S3 원본 접근 제어 | CloudFront OAC `E1GKUUDL7SI8B5`로 S3 원본에 접근 |
+   | ACM 인증서 | 웹 배포는 미국 동부(`us-east-1`)의 공유 인증서 `biomatz.com` 사용. `basymco.biomatz.com`은 `*.biomatz.com`에 포함되며 만료일은 2027-06-20 |
+   | AWS WAF 및 엣지 함수 | 웹 CloudFront 배포에 연결된 Web ACL, CloudFront Functions, Lambda@Edge 없음 |
+   | Application Load Balancer | `api.basymco.biomatz.com` → 서울 리전 `awseb--AWSEB-Ar899E1rVXj2` → 대상 그룹 `awseb-AWSEB-K9JFLC1FFSNJ` |
+   | Elastic Beanstalk 및 EC2 | 운영 API 환경 `BASyMCo-PROD-API`는 `Ready` / `Green`. 대상 그룹의 EC2 `i-0faa24618888f69b1` (`t4g.large`) 1대가 실행 중이며 로드밸런서 상태 확인 결과 정상 |
+   | RDS | 조회한 Elastic Beanstalk 설정에서 연결된 DB 인스턴스 또는 클러스터 ID를 확인하지 못함 |
+
+
+~~## 시스템별 자원 배치 현황~~
+~~### 1. 홈페이지 - biomatz.com~~
+~~### 2. 홈페이지 - farmit.biomatz.com~~
+~~### 3. office.biomatz.com~~
+~~- 관련 자원 현황(구성요소)~~
+~~  | 구간 | 확인한 자원 |~~
+~~  |---|---|~~
+~~  | 웹 화면 | `office.biomatz.com` → **CloudFront → S3**. ERP 프런트엔드 배포 설정의 S3 경로는 `s3://biomatz-frontend/erp-prod/`입니다. |~~
+~~  | API | 웹 화면이 **`api.office.biomatz.com`**을 호출합니다. 이 주소는 **`Biomatz-ERP-PROD-API`**의 Beanstalk 주소와 같은 로드밸런서 IP로 해석됩니다. |~~
+~~  | EC2 | 지난 AWS 조회에서 ERP의 정상 대상은 **`i-0920b7e7a92fd5bb2` (`t4g.medium`)** 1대였습니다. |~~
+~~  | Lambda | 확인한 API 경로는 ERP 로드밸런서로 연결됩니다. CloudFront의 Lambda@Edge 연결 여부는 AWS ~~재인증 후 확인할 수 있습니다. |~~
+~~  | RDS | ERP 운영 배포가 `AWS_RDS_HOST`를 DB 호스트로 사용합니다. ~~
+~~**실제 연결된 RDS 인스턴스 또는 클러스터 ID**는 아직 확인하지 못했습니다. |~~
+
+
+
+# Biomatz_2 현황
+1. biomatz_2의 eip 할당 현황
+  | Elastic IP | 연결 리소스 | 상태 |
+  |---|---|---|
+  | `3.34.68.145` | EC2 `biomatz-poc-chatbot-ec2` | 중지 |
+  | `3.35.64.202` | EC2 `biomatz-vpn-server` | 중지 |
+  | `3.34.78.6`, `43.202.87.189` | Application Load Balancer `biomatz-poc-xalb-embedding` | 활성 |
+  | `43.203.65.200` | NAT Gateway `biomatz-poc-nat` | 사용 가능 |
