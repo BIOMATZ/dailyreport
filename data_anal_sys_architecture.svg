@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 790" width="1280" height="790" font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">데이터 분석 시스템 아키텍처</title>
+<desc id="desc">분석자는 브라우저나 PWA로 게이트웨이에 접속한다. 게이트웨이는 MariaDB를 사용하고 EFS가 연결된 분석 서버를 제어하며 메일과 푸시로 상태를 알린다.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1757a6"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#006e65"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7146aa"/></marker></defs>
+<rect x="0" y="0" width="1280" height="790" rx="0" fill="#f6f9fc" stroke="#f6f9fc" stroke-width="1.5"/>
+<text x="38" y="54" font-size="31" fill="#112d48" font-weight="750">데이터 분석 시스템 아키텍처</text>
+<text x="990" y="51" font-size="17" fill="#1757a6" font-weight="700">BIOMATZ   /   ANALYTICS</text>
+<rect x="354" y="86" width="895" height="480" rx="22" fill="#edf4fd" stroke="#bfcee3" stroke-width="1.5"/>
+<text x="377" y="118" font-size="17" fill="#1757a6" font-weight="700">AWS</text>
+<rect x="30" y="150" width="208" height="232" rx="16" fill="#fff" stroke="#ccd9e6" stroke-width="1.5"/>
+<g fill="none" stroke="#1757a6" stroke-width="3"><rect x="97" y="178" width="74" height="47" rx="6"/><path d="M97 191H171M134 225V235M113 235H155"/><circle cx="106" cy="185" r="1"/><circle cx="113" cy="185" r="1"/></g>
+<g text-anchor="middle">
+<text x="134" y="272" font-size="23" fill="#112d48" font-weight="700">분석자</text>
+<text x="134" y="306" font-size="18" fill="#354b62" font-weight="500">웹 브라우저 또는</text>
+<text x="134" y="333" font-size="19" fill="#1757a6" font-weight="700">설치형 PWA</text>
+<rect x="383" y="136" width="366" height="280" rx="16" fill="#fff" stroke="#94b6e3" stroke-width="1.5"/>
+<text x="566" y="174" font-size="23" fill="#1757a6" font-weight="700">EC2 (A) · Web Gateway</text>
+<rect x="405" y="192" width="322" height="60" rx="9" fill="#eff5fe" stroke="#eff5fe" stroke-width="1.5"/>
+<text x="566" y="216" font-size="18" fill="#1757a6" font-weight="700">NGINX</text>
+<text x="566" y="240" font-size="16" fill="#354b62" font-weight="500">가상 호스트 · 포트 포워딩</text>
+<path d="M566 252V275" fill="none" stroke="#1757a6" stroke-width="2.5" marker-end="url(#a0)"/>
+<rect x="405" y="277" width="322" height="64" rx="9" fill="#eff5fe" stroke="#eff5fe" stroke-width="1.5"/>
+<text x="566" y="303" font-size="19" fill="#1757a6" font-weight="700">분석 관리 웹 앱</text>
+<text x="566" y="328" font-size="16" fill="#354b62" font-weight="500">TypeScript · PWA 제공</text>
+<path d="M566 341V363" fill="none" stroke="#1757a6" stroke-width="2.5" marker-end="url(#a0)"/>
+<text x="566" y="391" font-size="19" fill="#1757a6" font-weight="700">AWS CLI</text>
+<path d="M239 222H381" fill="none" stroke="#1757a6" stroke-width="2.5" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="310" y="206" font-size="17" fill="#1757a6" font-weight="700">HTTPS</text>
+<text x="310" y="256" font-size="15" fill="#354b62" font-weight="500">데이터 업로드</text>
+<text x="310" y="280" font-size="15" fill="#354b62" font-weight="500">실행 요청</text>
+<text x="310" y="304" font-size="15" fill="#354b62" font-weight="500">결과 조회</text>
+<rect x="941" y="136" width="280" height="280" rx="16" fill="#fff" stroke="#88c4b8" stroke-width="1.5"/>
+<text x="1081" y="175" font-size="23" fill="#006e65" font-weight="700">EC2 (B) · HPC</text>
+<text x="1081" y="209" font-size="18" fill="#006e65" font-weight="700">온디맨드 분석 서버</text>
+<text x="1081" y="250" font-size="18" fill="#354b62" font-weight="500">24 vCPU · 16 GB RAM</text>
+<text x="1081" y="286" font-size="18" fill="#354b62" font-weight="500">Python · pandas</text>
+<rect x="963" y="314" width="236" height="75" rx="10" fill="#e6f6f2" stroke="#e6f6f2" stroke-width="1.5"/>
+<text x="1081" y="345" font-size="18" fill="#006e65" font-weight="700">요청 시 시작</text>
+<text x="1081" y="373" font-size="18" fill="#006e65" font-weight="700">사용 종료 시 중지</text>
+<path d="M750 305H939" fill="none" stroke="#006e65" stroke-width="2.5" marker-end="url(#a1)" marker-start="url(#a1)"/>
+<text x="845" y="290" font-size="17" fill="#006e65" font-weight="700">분석 요청 · 상태</text>
+<path d="M750 383H939" fill="none" stroke="#1757a6" stroke-width="2.5" marker-end="url(#a0)"/>
+<text x="845" y="368" font-size="17" fill="#1757a6" font-weight="700">EC2 시작 · 중지</text>
+<rect x="383" y="466" width="366" height="80" rx="16" fill="#fff" stroke="#ccd9e6" stroke-width="1.5"/>
+<text x="566" y="500" font-size="23" fill="#112d48" font-weight="700">Amazon RDS · MariaDB</text>
+<text x="566" y="529" font-size="17" fill="#354b62" font-weight="500">프로젝트 · 분석 이력</text>
+<path d="M566 417V464" fill="none" stroke="#1757a6" stroke-width="2.5" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<rect x="941" y="466" width="280" height="80" rx="16" fill="#fff" stroke="#ccd9e6" stroke-width="1.5"/>
+<text x="1081" y="500" font-size="23" fill="#006e65" font-weight="700">Amazon EFS</text>
+<text x="1081" y="529" font-size="17" fill="#354b62" font-weight="500">분석 파일 저장</text>
+<path d="M1081 417V464" fill="none" stroke="#006e65" stroke-width="2.5" marker-end="url(#a1)" marker-start="url(#a1)"/>
+<text x="1131" y="447" font-size="16" fill="#006e65" font-weight="700">마운트</text>
+<rect x="30" y="611" width="1190" height="147" rx="16" fill="#f5f0fc" stroke="#d9caed" stroke-width="1.5"/>
+<path d="M383 319H362V646H385" fill="none" stroke="#7146aa" stroke-width="2.5" marker-end="url(#a2)"/>
+<path d="M385 700H134V384" fill="none" stroke="#7146aa" stroke-width="2.5" marker-end="url(#a2)"/>
+<rect x="386" y="632" width="365" height="103" rx="16" fill="#fff" stroke="#d9caed" stroke-width="1.5"/>
+<text x="568" y="669" font-size="20" fill="#7146aa" font-weight="700">Biomatz 메일 앱 · no-reply</text>
+<text x="568" y="707" font-size="20" fill="#7146aa" font-weight="700">웹 푸시 · PWA</text>
+<text x="213" y="666" font-size="18" fill="#7146aa" font-weight="700">분석자에게 알림</text>
+<text x="983" y="664" font-size="19" fill="#7146aa" font-weight="700">알림 시점</text>
+<text x="983" y="706" font-size="18" fill="#354b62" font-weight="500">서버 시작  /  Python 분석 종료  /  서버 중지</text>
+</g>
+</svg>

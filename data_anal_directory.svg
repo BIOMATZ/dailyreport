@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="624" viewBox="0 0 960 624" role="img" aria-labelledby="title desc" font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+  <title id="title">프로젝트 리비전별 디렉토리 구조</title>
+  <desc id="desc">/home/hyorim.kim/202612_001/v01/ 아래에 input, bin, output이 있고 output 아래에 rawdata, artifact, report, etc가 있습니다.</desc>
+  <defs>
+    <g id="folder">
+      <path fill="currentColor" d="M0 4Q0 0 4 0H13L18 5H31Q35 5 35 9V24Q35 28 31 28H4Q0 28 0 24Z"/>
+      <path fill="#fff" opacity=".24" d="M0 10H35V24Q35 28 31 28H4Q0 28 0 24Z"/>
+    </g>
+  </defs>
+  <rect width="960" height="624" rx="20" fill="#f5f8fc"/>
+  <text x="38" y="49" font-size="27" font-weight="700" fill="#132f4a">프로젝트 디렉토리 구조</text>
+  <text x="920" y="47" text-anchor="end" font-size="17" fill="#47617c">분석자  /  프로젝트  /  리비전</text>
+  <rect x="36" y="74" width="888" height="68" rx="12" fill="#163859"/>
+  <use href="#folder" x="62" y="94" color="#ffbf4a"/>
+  <text x="116" y="116" font-size="24" font-family="Consolas, monospace" fill="white">/home/hyorim.kim/202612_001/v01/</text>
+  <rect x="160" y="350" width="764" height="246" rx="14" fill="#e3f4f1"/>
+  <path d="M79 142V302Q79 316 93 316H128M79 192H128M79 254H128" stroke="#7191b5" fill="none" stroke-width="3"/>
+  <path d="M145 330V550Q145 564 159 564H201M145 378H201M145 440H201M145 502H201" stroke="#329484" fill="none" stroke-width="3"/>
+  <g transform="translate(128 192)">
+    <use href="#folder" y="-14" color="#2464b4"/>
+    <text x="52" y="8" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#2464b4">input/</text>
+    <path d="M307 0H442" stroke="#abc1d2" stroke-dasharray="3 5" stroke-width="2"/>
+    <text x="471" y="7" font-size="21" fill="#243f56">입력 데이터</text>
+  </g>
+  <g transform="translate(128 254)">
+    <use href="#folder" y="-14" color="#2464b4"/>
+    <text x="52" y="8" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#2464b4">bin/</text>
+    <path d="M307 0H442" stroke="#abc1d2" stroke-dasharray="3 5" stroke-width="2"/>
+    <text x="471" y="7" font-size="21" fill="#243f56">Python 코드</text>
+  </g>
+  <g transform="translate(128 316)">
+    <use href="#folder" y="-14" color="#087365"/>
+    <text x="52" y="8" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#087365">output/</text>
+    <path d="M307 0H442" stroke="#abc1d2" stroke-dasharray="3 5" stroke-width="2"/>
+    <text x="471" y="7" font-size="21" fill="#243f56">분석 결과</text>
+  </g>
+  <g transform="translate(201 378)">
+    <use href="#folder" y="-14" color="#087365"/>
+    <text x="52" y="8" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#087365">rawdata/</text>
+    <path d="M234 0H369" stroke="#abc1d2" stroke-dasharray="3 5" stroke-width="2"/>
+    <text x="398" y="7" font-size="21" fill="#243f56">원시 결과 데이터</text>
+  </g>
+  <g transform="translate(201 440)">
+    <use href="#folder" y="-14" color="#087365"/>
+    <text x="52" y="8" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#087365">artifact/</text>
+    <path d="M234 0H369" stroke="#abc1d2" stroke-dasharray="3 5" stroke-width="2"/>
+    <text x="398" y="7" font-size="21" fill="#243f56">분석 산출물</text>
+  </g>
+  <g transform="translate(201 502)">
+    <use href="#folder" y="-14" color="#087365"/>
+    <text x="52" y="8" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#087365">report/</text>
+    <path d="M234 0H369" stroke="#abc1d2" stroke-dasharray="3 5" stroke-width="2"/>
+    <text x="398" y="7" font-size="21" fill="#243f56">결과 보고서</text>
+  </g>
+  <g transform="translate(201 564)">
+    <use href="#folder" y="-14" color="#087365"/>
+    <text x="52" y="8" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#087365">etc/</text>
+    <path d="M234 0H369" stroke="#abc1d2" stroke-dasharray="3 5" stroke-width="2"/>
+    <text x="398" y="7" font-size="21" fill="#243f56">기타 파일</text>
+  </g>
+</svg>
