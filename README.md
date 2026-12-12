@@ -71,26 +71,25 @@ kimch@monorama.kr으로 root 권한 부여.
 * 상기내용에 대해 온리인으로 담당자에게 필요한 교육과 작업 환경을 지원하겠음
 
 10. S3
-
-#### S3 정적 리소스 및 백업 분류
-[Excel 원본 다운로드](./s3-resource-classification-2026-12-10.xlsx?raw=true)
+- S3 정적 리소스 및 백업 분류
+  [Excel 원본 다운로드](./s3-resource-classification-2026-12-10.xlsx?raw=true)
 - 조회 2026-12-10 11:26 KST · 계정 소유 버킷 14개 및 CloudFront에 남은 원본 1개
 - EFS·QuickSight 백업 버킷 전체 17.19 TB · CloudWatch 2026-12-08 · 경로별 용량 미분리
 - biomatz-s3 현재 파일 177.93 GB · 버전 등 포함 19.49 TB · 과거 버전 용도 미분류
 - 아래 표는 파일 단위 집계 결과입니다. EFS 백업 본체 용량은 위 버킷 지표에서 확인할 수 있습니다.
 - 용량 단위는 1 GB = 10억 바이트, 1 TB = 1조 바이트입니다.
 
-| 분류 | 경로 수 | 집계 파일 수 | 집계 용량 (GB) | 분류 근거 및 범위 |
-|---|---:|---:|---:|---|
-| 정적 리소스 · 웹 연결 확인 | 11 | 1,836 | 0.173 | CloudFront 정적 배포 및 파일 배포 경로와 일치 |
-| 정적 리소스 · 연결 미확인 | 2 | 44 | 0.008 | 기존 홈페이지 이미지로 추정. 현재 배포 연결 미확인 |
-| 백업 | 2 | 32 | 0.005 | QuickSight는 파일 합계. EFS 본체는 버킷 저장량 시트 참조 |
-| 업무·연구 데이터 | 6 | 379 | 178.517 | 연구 원본, 업무 문서, 분석 결과 또는 DB |
-| 로그·배포·설정 | 8 | 3,757 | 0.230 | AWS 설정·배포 산출물 및 로그형 객체 |
-| 용도 미확인 | 1 | 1 | 0.000 | 파일 형식과 경로만으로 용도 미확인 |
-| 폴더 표시 | 17 | 24 | 0.000 | 크기 0인 폴더 표시 객체 포함 |
-| 현재 파일 없음 | 6 | 0 | 0.000 | 현재 파일이 없는 버킷 또는 CloudFront 경로 |
-| 원본 버킷 확인 불가 | 2 |  |  | CloudFront 설정상 존재하지만 S3가 NoSuchBucket 응답 |
+  | 분류 | 경로 수 | 집계 파일 수 | 집계 용량 (GB) | 분류 근거 및 범위 |
+  |---|---:|---:|---:|---|
+  | 정적 리소스 · 웹 연결 확인 | 11 | 1,836 | 0.173 | CloudFront 정적 배포 및 파일 배포 경로와 일치 |
+  | 정적 리소스 · 연결 미확인 | 2 | 44 | 0.008 | 기존 홈페이지 이미지로 추정. 현재 배포 연결 미확인 |
+  | 백업 | 2 | 32 | 0.005 | QuickSight는 파일 합계. EFS 본체는 버킷 저장량 시트 참조 |
+  | 업무·연구 데이터 | 6 | 379 | 178.517 | 연구 원본, 업무 문서, 분석 결과 또는 DB |
+  | 로그·배포·설정 | 8 | 3,757 | 0.230 | AWS 설정·배포 산출물 및 로그형 객체 |
+  | 용도 미확인 | 1 | 1 | 0.000 | 파일 형식과 경로만으로 용도 미확인 |
+  | 폴더 표시 | 17 | 24 | 0.000 | 크기 0인 폴더 표시 객체 포함 |
+  | 현재 파일 없음 | 6 | 0 | 0.000 | 현재 파일이 없는 버킷 또는 CloudFront 경로 |
+  | 원본 버킷 확인 불가 | 2 |  |  | CloudFront 설정상 존재하지만 S3가 NoSuchBucket 응답 |
 
 - 두가지 형태 (1.백업용, 2.정적 리소스.연결)로 관리되고 있음.
 - 이중 1번은 별도의 Storage를 장만하고 이쪽을 백업을 받고 AWS상에서는 삭제하고 필요 시 필요한 파일을 upload 하도록 함.
@@ -117,13 +116,14 @@ kimch@monorama.kr으로 root 권한 부여.
 13. Lambda
 - 12개가 등록되어 있으나 사용 중인 것은 없음.
 - 최근 한달간 호출 건수 0개. 비용 지불 없음
-- 삭제해도 무방함.
+- **삭제해도 무방함.**
 
-14. Bastion, Server-A (ec2)
+14. EC2 (가상머신)
 - 본 서버는 외부 사용자에게 ssh로 cloud의 접속을 허용해 주는 중계 서비스임.
 - 보안상의 취약점이 될 수 있어 삭제하였음. ** 외부에의 접속 기능을 2026.12.09 부터 차단하였음 **
 - 데이타는 s3로 백업 받아놨음.
-- biomatz_2의 ec2 3대 중지 시킴.
+- biomatz 프로젝트 Bastion, Server-A 가상머신 중지
+- biomatz_2의 3대 가상머신 중지 시킴.
 
 15.Amazon OpenSource Search
 - Elastic Logger Kibana의 Amazon 버전인데 데이타는 없으나 구독자체로만 비용이 지불됨.
@@ -183,12 +183,14 @@ kimch@monorama.kr으로 root 권한 부여.
 # 홈페이지 구축 방안
 ## precodition
 - 'claude anthropic' 을 유료 구독해야 함. IT, 홈페이지의 지식을 보유한 인원이 없으므로 AI의 도움을 받도록 함. 별도의 공용 컴퓨터 장비에 세팅할 것을 권장함.
+- Cloud에 이관은 전문가에 요청,의뢰할 것
+- 하지만 형상관리에 대한 개념은 숙지 하기 바람.
 
 ## 진행순서
 1. 내부에 우선 홈페이지를 담당할 직원을 지정하고 이 인원은 GitHub에 회원가입을 함.
 2. GitHub 최고관리자(supervisor)는 이 인원에게 아래의 repository에 admin 권한을 부여하고 담당자(admin)를 '관리자의 초대'에 응함으로써 해당 repository를 책임지게 됨.
 
-https://github.com/BIOMATZ/biomatz-landing-frontend.git 
+  https://github.com/BIOMATZ/biomatz-landing-frontend.git 
 
 3. 작업을 수행할 컴퓨터에  홈페이지 작업 공간(디렉토리)을 만듦. 예: c:/proj/homepage
 4. claude anthropic(이하 claude라고 함)을 설치하고 로그인 함.
@@ -215,12 +217,13 @@ https://github.com/BIOMATZ/biomatz-landing-frontend.git
 
 추후에 cloud 담당자가 지정되면 배포 방법은 알려드림.
 
+***
 # 홈페이지 산출물 공유 및 배포 흐름
 
-![발주처와 디자인업체가 GitHub로 소스와 이미지를 공유하고, 발주처가 필요 시 Claude로 수정한 뒤 DEV에서 검수한 버전을 클라우드 담당자가 PROD에 배포하는 흐름](./website-delivery-workflow.png)
+![발주처와 디자인업체가 GitHub로 소스와 이미지를 공유하고, 발주처가 필요 시 Claude로 수정한 뒤 DEV(개발환경)에서 검수한 버전을 클라우드 담당자가 PROD(운영환경)에 배포하는 흐름](./website-delivery-workflow.png)
 
 ***
-# AWS vs Oracle 벤치마킹 및 TOBE 제안
+# 데이타 분석을 위한 AWS vs Oracle 벤치마킹 및 TOBE 제안
 ## 목적
 aws 에서 운영 중인 일명 'server-A'에서의 작업이 오라클 클라우드 환경에서도 동일한 결과로 수행하는지를 확인하고 최적의 사용율을 보장할 수 있는 스펙을 찾고 비용을 최소, 최적화하고자 함.
 
@@ -292,11 +295,11 @@ flowchart LR
     style R fill:#e7f6ef,stroke:#16704f,color:#143e31
 ```
 
-| 보안 관점 | 1안 · SSH 및 JupyterLab | 2안 · 웹 애플리케이션 |
-|---|---|---|
-| 장점 | 기존 접속 체계를 활용할 수 있고, 운영자가 셸에서 실행 상태를 직접 확인할 수 있음 | 분석 사용자에게 SSH 계정을 부여하지 않고, 로그인·업로드·실행·결과 조회를 작업 단위로 통제하고 기록할 수 있음 |
-| 단점 | SSH나 JupyterLab 계정이 탈취되면 해당 계정의 권한 범위에서 명령 실행과 파일 접근이 가능함 | 웹 인증·파일 업로드·결과 조회가 새 보안 관리 대상이 됨. 업로드된 Python 코드는 실행 환경의 권한을 사용하므로 작업 격리가 약하면 다른 데이터나 자원에 영향을 줄 수 있음 |
-| 핵심 통제 | SSH와 JupyterLab 접속 범위 제한, 계정별 최소 권한, 접속·실행 기록 | 분석 서버로의 사용자 SSH 경로 차단, 작업별 파일 접근 권한 확인, 업로드 코드의 격리 실행, 외부 통신 및 실행 시간·자원 제한 |
+  | 보안 관점 | 1안 · SSH 및 JupyterLab | 2안 · 웹 애플리케이션 |
+  |---|---|---|
+  | 장점 | 기존 접속 체계를 활용할 수 있고, 운영자가 셸에서 실행 상태를 직접 확인할 수 있음 | 분석 사용자에게 SSH 계정을 부여하지 않고, 로그인·업로드·실행·결과 조회를 작업 단위로 통제하고 기록할 수 있음 |
+  | 단점 | SSH나 JupyterLab 계정이 탈취되면 해당 계정의 권한 범위에서 명령 실행과 파일 접근이 가능함 | 웹 인증·파일 업로드·결과 조회가 새 보안 관리 대상이 됨. 업로드된 Python 코드는 실행 환경의 권한을 사용하므로 작업 격리가 약하면 다른 데이터나 자원에 영향을 줄 수 있음 |
+  | 핵심 통제 | SSH와 JupyterLab 접속 범위 제한, 계정별 최소 권한, 접속·실행 기록 | 분석 서버로의 사용자 SSH 경로 차단, 작업별 파일 접근 권한 확인, 업로드 코드의 격리 실행, 외부 통신 및 실행 시간·자원 제한 |
 
 **발표 요점** · 1안은 사용자가 서버에 접속해 직접 실행합니다. 2안은 사용자가 웹에서 작업을 제출하고 제한된 실행 환경이 코드를 실행합니다. SSH를 차단해도 업로드한 Python은 서버 측에서 실행되므로, 2안의 보안은 작업별 격리와 최소 권한 적용에 달려 있습니다.
 
@@ -321,31 +324,46 @@ Biomatz에서 제공해 준 dummy data 를 갖고 수행.
 ## 분석 결과 확인
 * 결과표를 열려면 JupyterLab 로그인이 필요합니다.
 
-| 실행 | 결과표 |
-|---|---|
-| 1차 · 테스트 데이터 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/test-output/2.unicycler_output/test/quast/summary.html) |
-| 2차 · 원본 데이터 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/original-output/2.unicycler_output/original/quast/summary.html) |
-| 3차 · 원본 데이터 재실행 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/original-output-2026-12-09-101850/2.unicycler_output/original/quast/summary.html) |
+  | 실행 | 결과표 |
+  |---|---|
+  | 1차 · 테스트 데이터 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/test-output/2.unicycler_output/test/quast/summary.html) |
+  | 2차 · 원본 데이터 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/original-output/2.unicycler_output/original/quast/summary.html) |
+  | 3차 · 원본 데이터 재실행 | [QUAST 결과표 열기](https://146.56.189.56/lab/tree/original-output-2026-12-09-101850/2.unicycler_output/original/quast/summary.html) |
 
 ***
-
-### 자원통합
-## 개요
-- 현재 시스템 아키텍쳐는 교과서적으로 구성되어 있어 '구조(아키텍쳐)'자체로는 완벽함.
-- 단, 현재 사용율과 그 비용을 감암했을 때 overspec이라고 보여짐. 
-- aws내에 있는 ec2서버의  사용율이 평균 2%가 안 되므로 한 대의 서버와 'server-A'와 '통합 서버' 1대하여 총 2대를 운영하고 관련 리소스를 재편하할 것을 권장
-- 사내에서 개발하여 운영 중이 office, erp 등등의 애플리케이션을 통합서버로 이관
 ## Route 53
 - 도메인을 등록하고 dns를 aws에서 이용하면 비용이 발생함.
 - 가비아로 이관하여 등록비를 최소로 하고 dns사용료를 0원으로 할 수 있음.
 - SSL(보안통신)은 Let's Encrypt 무료 버전으로 자동으로 배포되도록 조치
 
-# office.biomatz.com 이관
-## 관련자원(구성요소)
-| 구간 | 확인한 자원 |
-|---|---|
-| 웹 화면 | `office.biomatz.com` → **CloudFront → S3**. ERP 프런트엔드 배포 설정의 S3 경로는 `s3://biomatz-frontend/erp-prod/`입니다. |
-| API | 웹 화면이 **`api.office.biomatz.com`**을 호출합니다. 이 주소는 **`Biomatz-ERP-PROD-API`**의 Beanstalk 주소와 같은 로드밸런서 IP로 해석됩니다. |
-| EC2 | 지난 AWS 조회에서 ERP의 정상 대상은 **`i-0920b7e7a92fd5bb2` (`t4g.medium`)** 1대였습니다. |
-| Lambda | 확인한 API 경로는 ERP 로드밸런서로 연결됩니다. CloudFront의 Lambda@Edge 연결 여부는 AWS 재인증 후 확인할 수 있습니다. |
-| RDS | ERP 운영 배포가 `AWS_RDS_HOST`를 DB 호스트로 사용합니다. **실제 연결된 RDS 인스턴스 또는 클러스터 ID**는 아직 확인하지 못했습니다. |
+# 자원통합
+## 개요
+- 현재 시스템 아키텍쳐는 교과서적으로 구성되어 있어 '구조(아키텍쳐)'자체로는 완벽함.
+- 단, 현재 현저희 낮은 사용율과 그 높은 비용을 감암했을 때 조정이 필요하다고 보임.
+- 외부침입 가능 및 암호구간없는 접속 환경은 우선 접속 차단하고 우회할 수 있도록 조치함.
+- 시스템 이관이라는 복잡한 절차가 필요한 것을 제외한 나머지 것 중 사용이 없는 자원에 대해서 비용 절감을 위해 구독중지 및 삭제하였음.(작업일지 참조바람)
+- ~~aws내에 있는 ec2서버의  사용율이 평균 2%가 안 되므로 한 대의 서버와 'server-A'와 '통합 서버' 1대하여 총 2대를 운영하고 관련 리소스를 재편하할 것을 권장~~
+
+## 추진방향
+- 사내에서 개발하여 운영 중이 office, farmit, 분석툴(server-a), basymco 이상 4개의 독립적인 애플리케이션 과 각 각의 다양한 자원을 간소화하고 가상머신 중심으로 통합함.
+- 해당 시스템의 접속은 http/https로 만 접속 가능하도록 함. 기존의 ssh 접속은 일체 불허함.
+- 퇴사자한테 배포된 보안키 (pem,ppk) 파일을 파기하고 새로 생성
+- 요청 시 ip filtering 적용 가능
+
+## 이관순서
+1. biomatz 홈페이지
+2. farmit 홈페이지
+3. server-A
+4. office
+5. basyimco
+
+## 시스템별 자원 배치 현황
+### 3.office.biomatz.com
+- 관련 자원 현황(구성요소)
+  | 구간 | 확인한 자원 |
+  |---|---|
+  | 웹 화면 | `office.biomatz.com` → **CloudFront → S3**. ERP 프런트엔드 배포 설정의 S3 경로는 `s3://biomatz-frontend/erp-prod/`입니다. |
+  | API | 웹 화면이 **`api.office.biomatz.com`**을 호출합니다. 이 주소는 **`Biomatz-ERP-PROD-API`**의 Beanstalk 주소와 같은 로드밸런서 IP로 해석됩니다. |
+  | EC2 | 지난 AWS 조회에서 ERP의 정상 대상은 **`i-0920b7e7a92fd5bb2` (`t4g.medium`)** 1대였습니다. |
+  | Lambda | 확인한 API 경로는 ERP 로드밸런서로 연결됩니다. CloudFront의 Lambda@Edge 연결 여부는 AWS 재인증 후 확인할 수 있습니다. |
+  | RDS | ERP 운영 배포가 `AWS_RDS_HOST`를 DB 호스트로 사용합니다. **실제 연결된 RDS 인스턴스 또는 클러스터 ID**는 아직 확인하지 못했습니다. |
