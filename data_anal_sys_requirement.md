@@ -71,12 +71,12 @@
 ![v01 아래에 input, bin, output이 있고 output 아래에 rawdata, artifact, report, etc가 있는 디렉토리 트리](./data_anal_directory.svg)
 
 ```text
-/home/hyorim.kim/202612_001/v01/input
-/home/hyorim.kim/202612_001/v01/bin
-/home/hyorim.kim/202612_001/v01/output/rawdata
-/home/hyorim.kim/202612_001/v01/output/artifact
-/home/hyorim.kim/202612_001/v01/output/report
-/home/hyorim.kim/202612_001/v01/output/etc
+/home/hyorim.lee/202612_001/v01/input
+/home/hyorim.lee/202612_001/v01/bin
+/home/hyorim.lee/202612_001/v01/output/rawdata
+/home/hyorim.lee/202612_001/v01/output/artifact
+/home/hyorim.lee/202612_001/v01/output/report
+/home/hyorim.lee/202612_001/v01/output/etc
 ```
 
 ### Cloud 자원 생성과 반납
