@@ -381,19 +381,58 @@ Biomatz에서 제공해 준 dummy data 를 갖고 수행.
    | 백엔드 및 앱 연결 | CloudFront 원본은 S3 1개이며 CloudFront Functions와 Lambda@Edge 연결 없음. 홈페이지의 앱 시작 링크는 [`dev.farmit.app`](https://dev.farmit.app/)으로 연결됨. |
 
 3. server-A
-4. office
+4. office 및 ERP 운영 API
 
-   | AWS 자원 | `office.biomatz.com` 연결 현황 (2026-12-12 조회) |
+   **2026-12-23 복구 후 확인 기준.** `office.biomatz.com`이 제공하는 ERP 웹 화면은 사용자 브라우저에서 `api.office.biomatz.com`을 직접 호출합니다. `api.biomatz.com`도 같은 운영 API 로드밸런서로 연결됩니다.
+
+   ```mermaid
+   flowchart LR
+       User["ERP 사용자 브라우저"]
+
+       subgraph Web["ERP 웹 화면"]
+           Office["Route 53<br/>office.biomatz.com"]
+           CF["CloudFront<br/>E35GU1ACRHWB4V"]
+           S3[("S3 정적 파일<br/>biomatz-frontend/erp-prod/")]
+           Office --> CF -->|"S3 원본 접근 제어"| S3
+       end
+
+       subgraph API["ERP 운영 API · 서울 리전"]
+           OfficeAPI["Route 53<br/>api.office.biomatz.com"]
+           CompanyAPI["Route 53<br/>api.biomatz.com"]
+           ALB["Application Load Balancer<br/>HTTPS 443"]
+           TG["대상 그룹<br/>awseb-AWSEB-NRCTO6GUE74H"]
+           EC2["EC2 · ERP 애플리케이션<br/>i-04a4bd3e673d96835"]
+           EB["Elastic Beanstalk<br/>Biomatz-ERP-PROD-API"]
+           ASG["Auto Scaling<br/>최소 1대 · 최대 2대"]
+           OfficeAPI --> ALB
+           CompanyAPI --> ALB
+           ALB --> TG --> EC2
+           EB -. 관리 .-> ALB
+           EB -. 관리 .-> ASG
+           ASG -. 인스턴스 관리 .-> EC2
+       end
+
+       User -->|"웹 화면 요청"| Office
+       User -->|"웹 코드에서 인증 API 호출"| OfficeAPI
+       EC2 -. "보안 그룹에서 TCP 80 허용" .-> BAS["BASyMCo-PROD-API 보안 그룹"]
+   ```
+
+   | AWS 자원 | 현재 연결과 상태 |
    |---|---|
-   | Route 53 | `office.biomatz.com`의 A Alias는 `d1e2p84evoocwh.cloudfront.net`을 가리킴. `api.office.biomatz.com`의 A Alias는 서울 리전의 ERP 로드밸런서를 가리킴 |
-   | CloudFront | 배포 `E35GU1ACRHWB4V` 활성. HTTP → HTTPS 리디렉션과 기본 문서 `index.html` 설정. 홈페이지 HTTPS 200 응답 확인 |
-   | S3 정적 파일 원본 | 서울 리전(`ap-northeast-2`)의 `s3://biomatz-frontend/erp-prod/`. 기본 문서 `index.html` 확인 |
-   | S3 원본 접근 제어 | CloudFront OAC `E1GKUUDL7SI8B5`로 S3 원본에 접근 |
-   | ACM 인증서 | 웹 배포는 미국 동부(`us-east-1`)의 공유 인증서 `biomatz.com` 사용. `office.biomatz.com`은 `*.biomatz.com`에 포함되며 만료일은 2027-06-20 |
-   | AWS WAF 및 엣지 함수 | 웹 CloudFront 배포에 연결된 Web ACL, CloudFront Functions, Lambda@Edge 없음 |
-   | Application Load Balancer | `api.office.biomatz.com` → 서울 리전 `awseb--AWSEB-dsF3XZK9uRkQ` → 대상 그룹 `awseb-AWSEB-XS1ONLM8QJOD` |
-   | Elastic Beanstalk 및 EC2 | 운영 API 환경 `Biomatz-ERP-PROD-API`는 `Ready` / `Green`. 대상 그룹의 EC2 `i-0920b7e7a92fd5bb2` (`t4g.medium`) 1대가 실행 중이며 로드밸런서 상태 확인 결과 정상 |
-   | RDS | 기존 작업일지에 `AWS_RDS_HOST` 사용이 기록돼 있으나, 이번 AWS 조회에서 실제 연결된 DB 인스턴스 또는 클러스터 ID는 확인되지 않음 |
+   | Route 53 | `office.biomatz.com`은 `d1e2p84evoocwh.cloudfront.net`을 가리킵니다. `api.office.biomatz.com`과 `api.biomatz.com`은 복구한 ERP 로드밸런서를 가리킵니다. |
+   | CloudFront 및 S3 | CloudFront 배포 `E35GU1ACRHWB4V`는 활성 상태이며, 기본 문서는 `index.html`입니다. 원본은 서울 리전의 `s3://biomatz-frontend/erp-prod/`이고, S3 접근에는 OAC `E1GKUUDL7SI8B5`를 사용합니다. 웹 배포에는 Web ACL, CloudFront Functions, Lambda@Edge가 연결돼 있지 않습니다. |
+   | HTTPS | 웹 화면은 미국 동부 리전(`us-east-1`)의 공유 ACM 인증서를, API 로드밸런서는 서울 리전(`ap-northeast-2`)의 ACM 인증서를 사용합니다. |
+   | 로드밸런서 및 대상 그룹 | `awseb--AWSEB-hlnp4MkzEVnu-1914400445.ap-northeast-2.elb.amazonaws.com`의 HTTPS 443 리스너가 `awseb-AWSEB-NRCTO6GUE74H` 대상 그룹으로 요청을 전달합니다. |
+   | Elastic Beanstalk 및 EC2 | `Biomatz-ERP-PROD-API`(`e-im7pmsmm5s`)는 `Ready / Green`입니다. Auto Scaling은 최소 1대, 최대 2대, 희망 용량 1대이며, `i-04a4bd3e673d96835`(`t4g.medium`, `ap-northeast-2a`)가 실행 중이고 로드밸런서 상태는 `healthy`입니다. |
+   | BASyMCo 연동 | 복구된 ERP 보안 그룹에서 BASyMCo 운영 보안 그룹으로 TCP 80 접근을 허용하는 기존 규칙을 복원했습니다. 이 규칙으로 확인한 범위는 네트워크 접근 허용이며, 실제 기능별 호출 여부는 확인하지 않았습니다. |
+   | RDS | 기존 작업일지에 `AWS_RDS_HOST` 사용 기록이 있습니다. 현재 데이터베이스 인스턴스 또는 클러스터는 식별하지 못했습니다. |
+   | 백업 | 종료 전 원본 EC2의 AMI `ami-07c1f12e54982929b`와 EBS 스냅샷 `snap-0f61c711f37d3ae37`을 보관하고 있습니다. AMI는 `available`입니다. |
+
+   **웹과 API를 독립적으로 종료하기 어려운 이유**
+
+   - 2026-12-23 ERP API 환경과 두 API DNS 별칭을 제거했을 때, `office.biomatz.com`은 CloudFront에서 HTTP `200`으로 계속 열렸습니다. 하지만 배포된 웹 코드의 인증 요청 주소인 `api.office.biomatz.com/api/employee/authenticate`에 연결할 수 없었습니다. 정적 웹 페이지의 HTTP `200`만으로 ERP 로그인이나 업무 기능의 정상 여부를 판단할 수 없습니다. [배포된 ERP 웹 코드](https://office.biomatz.com/assets/index-B-8F2zPI.js)
+   - 복구 후에는 웹 화면과 인증 API의 브라우저 사전 요청(`OPTIONS`)이 HTTP `200`을 반환했고, API가 `https://office.biomatz.com`을 허용하는 것을 확인했습니다. 실제 사용자 로그인과 로그인 이후 업무 기능은 검증 범위에 포함되지 않았습니다.
+   - 웹과 API의 AWS 자원은 각각 이관할 수 있습니다. 다만 `office.biomatz.com`을 계속 운영하려면 기존 API 주소와 인증 흐름을 유지하거나, 대체 API에 맞춰 프런트엔드 설정을 변경하고 배포해야 합니다. 기존 API를 종료하기 전에 대체 환경에서 DNS·HTTPS·CORS, 실제 사용자 로그인, 주요 ERP 업무 기능을 확인해야 합니다. 같은 로드밸런서를 사용하는 `api.biomatz.com`의 호출처와 별도로 유지할 데이터베이스도 확인 대상입니다.
 
 5. BASyMCo
 
